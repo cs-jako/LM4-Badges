@@ -1,5 +1,3 @@
-import net.labymod.labygradle.common.extension.model.labymod.ReleaseChannels
-
 plugins {
     id("net.labymod.labygradle")
     id("net.labymod.labygradle.addon")
@@ -20,8 +18,6 @@ labyMod {
         description = "Displays players' laby.net badges above their nametag"
         minecraftVersion = "*"
         version = rootProject.version.toString()
-
-        releaseChannel.set(ReleaseChannels.SNAPSHOT)
     }
 
     minecraft {
@@ -41,4 +37,9 @@ subprojects {
 
     group = rootProject.group
     version = rootProject.version
+
+    extensions.findByType(JavaPluginExtension::class.java)?.apply {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
 }
