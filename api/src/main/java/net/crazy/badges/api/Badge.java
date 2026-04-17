@@ -34,7 +34,7 @@ public class Badge {
     this.name = name;
     this.description = description;
     this.iconUrl = String.format(
-        "https://laby.net/texture/badge-small/%s.png",
+        "https://laby.net/texture/badge/%s.png",
         this.uuid.toString()
     );
     this.icon = Icon.url(this.iconUrl).resolution(50, 50);
